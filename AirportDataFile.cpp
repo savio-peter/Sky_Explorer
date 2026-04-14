@@ -12,18 +12,15 @@ bool AirportDataFile::loadFromCSV(const string& airport.csv) {
 	ifstream file(airport.csv);
 	if (!file.is_open()) return false;
 
-	airports.clear();
-	iataIndex.clear();
-	countryIndex.clear();
-	types.clear();
-	muncipality.clear();
-	elevlation.clear();
-
+	
 	string line;
 	getline(file, line);  //calling line before so it skips the header
 
 
 	while (getline(file, line)) {
+		
+	
+
 		if (fields.size() < 13) continue;
 
 		string type = cleanString(fields[1]);
@@ -39,7 +36,7 @@ bool AirportDataFile::loadFromCSV(const string& airport.csv) {
 		try { 
 			elevation = stoi(elevation_String);
 		}
-		catch (const exception&)
+		catch (const exception&){}
 
 
 		double latitude = 0.0, longitude = 0.0;
@@ -47,11 +44,11 @@ bool AirportDataFile::loadFromCSV(const string& airport.csv) {
 		size_t comma_position = coordinates.find(",");
 		try {
 			latitude = stod(coordinates.substr(0, comma_position));
-			longitude = stod(coordinates.substr(comma_postion + 1));
+			longitude = stod(coordinates.substr(comma_position + 1));
 		}
-		catch (const exeception&)
+		catch (const exception& ){}
 		
-
+	   
 
 
 
