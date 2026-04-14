@@ -44,10 +44,13 @@ bool AirportDataFile::loadFromCSV(const string& airport.csv) {
 
 		double latitude = 0.0, longitude = 0.0;
 			
-		int comma_position = coordinates.find(",");
-
-		latitude = stod(coordinates.substr(0, comma_position));
-		longitude = stod(coordinates.substr(comma_postion + 1));
+		size_t comma_position = coordinates.find(",");
+		try {
+			latitude = stod(coordinates.substr(0, comma_position));
+			longitude = stod(coordinates.substr(comma_postion + 1));
+		}
+		catch (const exeception&)
+		
 
 
 
