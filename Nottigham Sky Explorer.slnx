@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="Nottigham Sky Explorer/Nottigham Sky Explorer.vcxproj" />
+  <Project Path="../../../../../../source/repos/Nottigham Sky Explorer/Nottigham Sky Explorer/Nottigham Sky Explorer.vcxproj" Id="73b2ca02-5630-458a-a740-156edfe96bbf" />
 </Solution>
