@@ -5,11 +5,38 @@
 
 using namespace std;
 
-AirportDataFile::AirportDatabase() {}  //constructor
+AirportDataFile::AirportDataFile() {}       //constructor
 
-bool AirportDataFile::loadFromCSV(const string& airport.csv) {
 
-	ifstream file(airport.csv);
+vector<string> AirportDataFile::parseCsvLine(const string& line) {    //manages quotes without splitting into-
+	vector<string> result;                                            //seperate fields
+	string field;
+	bool InsideQuotes = false;
+
+	for (char c : line) {
+		if (c == '"') {
+			InsideQuotes = !InsideQuotes;
+		}
+		else if (c == ',' &&  !InsideQuotes) {
+			result.push_back(field);
+			field.clear();
+		}
+		else {
+			field += c;
+		}
+	}
+
+	result.push_back(field);
+	return result;
+
+}
+
+
+
+
+bool AirportDataFile::loadFromCSV(const string& filename) {   
+
+	ifstream file(filename);
 	if (!file.is_open()) return false;
 
 	
@@ -18,8 +45,8 @@ bool AirportDataFile::loadFromCSV(const string& airport.csv) {
 
 
 	while (getline(file, line)) {
-		
-	
+
+		vector<string> fields = ParseCsvLine(line);
 
 		if (fields.size() < 13) continue;
 
@@ -33,30 +60,29 @@ bool AirportDataFile::loadFromCSV(const string& airport.csv) {
 
 
 		int elevation = 0;
-		try { 
+		try {
 			elevation = stoi(elevation_String);
 		}
-		catch (const exception&){}
+		catch (const exception&) {}
 
 
 		double latitude = 0.0, longitude = 0.0;
-			
-		size_t comma_position = coordinates.find(",");
+
+		size_t comma_position = coordinates.find(',');
 		try {
 			latitude = stod(coordinates.substr(0, comma_position));
 			longitude = stod(coordinates.substr(comma_position + 1));
 		}
-		catch (const exception& ){}
-		
-	   
-
-
-
-	} 
+		catch (const exception&) {}
 
 
 
 
+		Airport i(name, iata_code, iso_country, type, municipality, elevation, latitude, longitude);
+	
 
+	    addAirport(i);
+    }
+	return true;
 }
 

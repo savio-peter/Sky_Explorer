@@ -19,7 +19,8 @@ private:
 	std::multimap<std::string, int>muncipalityIndex;
 	std::multiset<int>elevations;
 
-
+	std::vector<std::string> ParseCsvLine(cost std::string& line) const;
+	std::string cleanString(const std::string&)
 
 
 
