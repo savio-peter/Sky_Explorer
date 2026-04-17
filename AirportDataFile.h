@@ -7,20 +7,39 @@
 #include<map>
 #include<set>
 
-#include "AirportDataFile.h"
+
 
 class AirportDataFile {
 
 private: 
 	std::vector<Airport> airports;
+
 	std::unordered_map<std::string, int> iataIndex;
 	std::map<std::string, std::vector<int>> countryIndex;
 	std::set<std::string>types;
 	std::multimap<std::string, int>muncipalityIndex;
 	std::multiset<int>elevations;
 
-	std::vector<std::string> ParseCsvLine(cost std::string& line) const;
-	std::string cleanString(const std::string&)
+	std::vector<std::string> ParseCsvLine(const std::string& line) const;
+	std::string cleanString(const std::string& field)const;
+
+	void updateIataIndex(const Airport& i, int index);
+	void upadateCountryIndex(const Airport& i, int index);
+	void updataTypeSet(const Airport& i);
+public:
+	AirportDataFile();                            //default constructor
+	explicit AirportDataFile(const std::string& filename);
+
+	bool loadFromCsv(const std::string& filename);
+
+	void addAirport(const Airport& i);
+
+	const std::vector<Airport>& getAllAirports() const;
+	const 
+
+
+
+
 
 
 

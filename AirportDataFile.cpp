@@ -5,10 +5,12 @@
 
 using namespace std;
 
-AirportDataFile::AirportDataFile() {}       //constructor
+AirportDataFile::AirportDataFile() {          //constructor
+	loadFromCsv(filename);
+}       
 
 
-vector<string> AirportDataFile::parseCsvLine(const string& line) {    //manages quotes without splitting into-
+vector<string> AirportDataFile::ParseCsvLine(const string& line) {    //manages quotes without splitting into-
 	vector<string> result;                                            //seperate fields
 	string field;
 	bool InsideQuotes = false;
@@ -31,6 +33,17 @@ vector<string> AirportDataFile::parseCsvLine(const string& line) {    //manages 
 
 }
 
+string AirportDataFile::cleanString(string field) {
+
+	if (!field.empty() && (field.front() == '"' || field.front() == ' ')) {   //delete the Quotes and spaces at the start and end of a string
+		field.erase(0, 1);
+	}
+	if (!field.empty() && (field.back() == '"' || field.back() == ' ')) {
+		field.pop_back();
+	}
+
+	return field;
+}
 
 
 
