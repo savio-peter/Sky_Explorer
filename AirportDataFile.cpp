@@ -5,9 +5,8 @@
 
 using namespace std;
 
-AirportDataFile::AirportDataFile() {          //constructor
-	loadFromCsv(filename);
-}       
+AirportDataFile::AirportDataFile() {}          //constructor
+       
 
 
 vector<string> AirportDataFile::ParseCsvLine(const string& line) {    //manages quotes without splitting into-
@@ -45,6 +44,10 @@ string AirportDataFile::cleanString(string field) {
 	return field;
 }
 
+void AirportDataFile::updateIataIndex(const Airport& i, int index) {     // index updating functions
+
+	if(!i.getIataIndex)
+}
 
 
 bool AirportDataFile::loadFromCSV(const string& filename) {   
@@ -98,4 +101,14 @@ bool AirportDataFile::loadFromCSV(const string& filename) {
     }
 	return true;
 }
+ 
 
+void AirportDataFile::addAirport(const Airport& i){
+
+
+	int index = airports.size();  
+
+
+
+
+	})
