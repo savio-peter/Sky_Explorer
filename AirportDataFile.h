@@ -24,8 +24,12 @@ private:
 	std::string cleanString(const std::string& field)const;
 
 	void updateIataIndex(const Airport& i, int index);
-	void upadateCountryIndex(const Airport& i, int index);
-	void updateTypeSet(const Airport& i);
+	void updateCountryIndex(const Airport& i, int index);
+	void updateTypeSet(const Airport& i);	
+	void updateMuncipalityIndex(const Airport& i, int index);
+	void updateElevations(const Airport& i);
+
+
 public:
 	AirportDataFile();                            //default constructor
 	explicit AirportDataFile(const std::string& filename);

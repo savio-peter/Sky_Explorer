@@ -44,10 +44,39 @@ string AirportDataFile::cleanString(string field) {
 	return field;
 }
 
-void AirportDataFile::updateIataIndex(const Airport& i, int index) {     // index updating functions
 
-	if(!i.getIataIndex)
+
+
+void AirportDataFile::updateIataIndex(const Airport& i, int index) {     // index updating functions for faster lookups.
+
+	if (!i.getIataCode().empty()) {
+		iataIndex[i.getIataCode()] = index;
+	}
 }
+void AirportDataFile::upadateCountryIndex(const Airport& i, int index) {
+
+	countryIndex[i.getCountry()].push_back(index);
+}
+
+void AirportDataFile::updateTypeSet(const Airport& i) {
+
+	if (!i.getType().empty()) {
+		types.insert(i.getType());
+	}
+}
+
+void AirportDatafile::updateElevations(const Airport& i) {
+
+	elevations.insert(i.getElevation());
+}
+
+void AirportDataFile::updateMuncipalityIndex(const Airport& i) {
+	
+	muncipalityIndex.insert({ i.getMunicipality(),index });
+}
+
+
+
 
 
 bool AirportDataFile::loadFromCSV(const string& filename) {   
@@ -106,8 +135,13 @@ bool AirportDataFile::loadFromCSV(const string& filename) {
 void AirportDataFile::addAirport(const Airport& i){
 
 
-	int index = airports.size();  
+	int index = airports.size();
+	airports.push_back(i);
 
+	updateIataIndex(i, index);
+	updateCountryIndex(i, index);
+	updateTypeSet(i);
+	updateElevations(i);
 
 
 
