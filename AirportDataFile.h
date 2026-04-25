@@ -39,15 +39,15 @@ public:
 
 	void addAirport(const Airport& i);
 
-	const std::vector<int> getAirportByName(const std:: string& query) const;	
-	const std::vector<Airport>getAllAirports() const;
+	
+	const std::vector<Airport>& getAllAirports() const;
 	const Airport* getAirportByIata(const std::string& iata) const;
 	std::vector<int> getAirportByCountry(const std::string& country)const;
 	const std::set<std::string>& getTypes()const;
 
 	bool SaveBackCsv(const std::string& filename);
 
-
+		
 };
 
 #endif

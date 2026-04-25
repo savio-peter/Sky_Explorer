@@ -192,6 +192,21 @@ bool AirportDataFile::SaveBackCsv(const string& filename) {
 
 	}
 	return true;
+
+}
+
+
+const vector<Airport>& AirportDataFile::getAllAirports()const {
+	
+	return airports;
+}
+
+const Airport* getAirportByIata(const std::string& iata) const {
+
+	auto iterator = iataIndex.find(iata);             //found auto through w3schools 
+	if (iterator == iataIndex.end()) return nullptr;
+	return &airports[iterator->second];     //returns the index the value
+
 }
 
 
