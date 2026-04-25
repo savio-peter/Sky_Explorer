@@ -2,6 +2,7 @@
 
 #include<fstream>
 #include<sstream>
+#include<algorithm>
 
 using namespace std;
 
@@ -44,6 +45,25 @@ string AirportDataFile::cleanString(string field) {
 	return field;
 }
 
+string AirportDataFile::jumpCsv(const string& field) {             // In saving backcsv this funtion deals quotes and comma inside fields.
+	                                                  
+	bool needsQuotes = field.find(',') != string::npos ||
+		                 field.find('"') != string::npos;
+
+	if (!needsQuotes) return field;
+
+	
+		string jumped;
+		for (char c : field) {
+			if (c == '"') 
+				jumped += '"';                 // jumps the quote by doubling them
+			jumped += c;
+		}
+	
+	return '"' + jumped + '"';            //wrapping the whole field in quotes
+		
+}
+
 
 
 
@@ -53,27 +73,25 @@ void AirportDataFile::updateIataIndex(const Airport& i, int index) {     // inde
 		iataIndex[i.getIataCode()] = index;
 	}
 }
-void AirportDataFile::upadateCountryIndex(const Airport& i, int index) {
+void AirportDataFile::updateCountryIndex(const Airport& i, int index) {
 
 	countryIndex[i.getCountry()].push_back(index);
 }
-
 void AirportDataFile::updateTypeSet(const Airport& i) {
 
 	if (!i.getType().empty()) {
 		types.insert(i.getType());
 	}
 }
-
-void AirportDatafile::updateElevations(const Airport& i) {
+void AirportDataFile::updateElevations(const Airport& i) {
 
 	elevations.insert(i.getElevation());
 }
-
-void AirportDataFile::updateMuncipalityIndex(const Airport& i) {
+void AirportDataFile::updateMunicipalityIndex(const Airport& i,int index) {
 	
 	muncipalityIndex.insert({ i.getMunicipality(),index });
 }
+
 
 
 
@@ -142,7 +160,39 @@ void AirportDataFile::addAirport(const Airport& i){
 	updateCountryIndex(i, index);
 	updateTypeSet(i);
 	updateElevations(i);
+	updateMuncipalityIndex(i, index);
+
+	}
+
+bool AirportDataFile::SaveBackCsv(const string& filename) {
+
+	ofstream file(filename);
+
+	if (!file.is_open()) return false;
+
+	file << "ident,type,name,elevation_ft,continent,iso_country,iso_region,municipality,icao_code,iata_code,gps_code,local_code,coordinates\n";
+
+
+	for (const Airport& i : airports) {
+		file << ","
+			<< jumpCsv(i.getType()) << ","
+			<< jumpCsv(i.getName()) << ","
+			<< i.getElevation() << ","
+			<< ","
+			<< jumpCsv(i.getCountry()) << ","
+			<< ","
+			<< jumpCsv(i.getMunicipality()) << ","
+			<< ","
+			<< jumpCsv(i.getIataCode()) << ","
+			<< ","
+			<< ","
+			<< '"' << i.getLatitude() << "," << i.getLongitude() << '"'
+			<< "\n";
+
+
+	}
+	return true;
+}
 
 
 
-	})
