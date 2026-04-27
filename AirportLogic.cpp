@@ -94,3 +94,63 @@ vector<const Airport*>AirportLogic::searchByMuncipality(const string& query)cons
 }
 
 
+const Airport* AirportLogic::highestElevation() const {     //finds the highest elevation
+    
+        const Airport* highest = nullptr;
+        int highest = numeric_limits<int>::min();
+
+        for (const Airport& i: db.getAllAirports()) {
+            if (i.getElevation() > highest) {
+                highest = i.getElevation();
+                highest = &i
+            }
+        }
+        return highest;
+    } 
+
+
+
+const Airport* AirportLogic::lowestElevation() const {    //find the lowest elevation
+    const Airport* lowest = nullptr;
+    int lowest = numeric_limits<int>::max();
+
+    for (const Airport& i : db.getAllAirports()) {
+        if (i.getElevation() < lowest) {
+            lowest = i.getElevation();
+            lowest = &i;
+        }
+    }
+    return lowest;
+}
+
+int AirportLogic::countMissingIata() const {   //counts the missing iata
+    int count = 0;
+    for (const Airport& i : db.getAllAirports()) {
+        if (i.getIataCode().empty()) {
+            count++;
+        }
+    }
+    return count;
+}
+
+vector<const Airport*> AirportLogic::airportsInElevationRange(int minElevation, int maxElevation) const {
+    vector<const Airport*> results;
+    for (const Airport& i : db.getAllAirports())
+        if (i.getElevation() >= minFt && i.getElevation() <= maxFt)
+            results.push_back(&i);
+    return results;
+}
+
+bool AirportLogic::distanceBetween(const string& iata1, const string& iata2, double& dist) const
+{
+    const Airport* a = db.getAirportByIata(iata1);
+    const Airport* b = db.getAirportByIata(iata2);
+
+    if (!a || !b)
+        return false;
+
+    dist = haversine(a->getLatitude(), a->getLongitude(),
+                     b->getLatitude(), b->getLongitude());
+    return true;
+}
+

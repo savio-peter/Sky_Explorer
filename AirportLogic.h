@@ -31,6 +31,16 @@ public:
 
 	std::vector<const Airport*>searchByCountry(const std::string& country)const;    //searching by country name
 	
-	std::vector<const Airport*>searchByMuncipality(const std::string& query)const;    //partial search 
+	std::vector<const Airport*>searchByMuncipality(const std::string& query)const;  //partial search 
 
+
+
+	                                                         //analysis
+	const Airport* highestElevation() const;
+	const Airport* lowestElevation() const;
+	int countMissingIata() const;
+	std::vector<const Airport*> airportsInElevationRange(int minFt, int maxFt) const;   //airports between elevation range
+
+
+	bool distanceBetween(const std::string& iata1, const std::string& iata2,double& dist) const
 };
