@@ -25,7 +25,7 @@ public:
 		const std::string& type,
 		const std::string& muncipality,
 		int elevation,
-		double latitude, longitude);
+		double latitude, double longitude);
 
 		
 		

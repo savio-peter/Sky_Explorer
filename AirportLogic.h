@@ -19,7 +19,7 @@ private:
 	static double haversine(double lat1, double lon1,
 		                double lat2, double lon2);
 
-	string toLower(const std::string& s)
+	
 public:
 
 	AirportLogic(AirportDataFile& db);
@@ -42,5 +42,6 @@ public:
 	std::vector<const Airport*> airportsInElevationRange(int minFt, int maxFt) const;   //airports between elevation range
 
 
-	bool distanceBetween(const std::string& iata1, const std::string& iata2,double& dist) const
+	bool distanceBetween(const std::string& iata1, const std::string& iata2, double& dist) const;
 };
+#endif

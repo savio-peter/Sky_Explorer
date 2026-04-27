@@ -1,3 +1,4 @@
+#define _USE_MATH_DEFINES
 #include "AirportLogic.h"
 
 #include <cmath>
@@ -25,7 +26,7 @@ double AirportLogic::haversine(double lat1, double lon1,  //used wikipedia for f
 
     double a = sin(Delta_lat / 2) * sin(Delta_lat / 2) +
         cos(toRadians(lat1)) * cos(toRadians(lat2)) *
-        sin(Delta_lon / 2) * sin(Delta_lon / 2)
+        sin(Delta_lon / 2) * sin(Delta_lon / 2);
 
         double c = 2.0 * atan2(sqrt(a), sqrt(1.0 - a));   //central angle between the two points on the Earth’s surface.
                                                           // works out as atan2(x/y)
@@ -59,7 +60,7 @@ const Airport* AirportLogic::searchByIata(const string& iata)const {
     transform(upperIata.begin(), upperIata.end(),   //makes upper for  easy search
         upperIata.begin(), ::toupper);
 
-    return db.getAirportbyIata(upperIata);
+    return db.getAirportByIata(upperIata);
 }
 
 
@@ -97,12 +98,12 @@ vector<const Airport*>AirportLogic::searchByMuncipality(const string& query)cons
 const Airport* AirportLogic::highestElevation() const {     //finds the highest elevation
     
         const Airport* highest = nullptr;
-        int highest = numeric_limits<int>::min();
+        int highestvalue = numeric_limits<int>::min();
 
         for (const Airport& i: db.getAllAirports()) {
-            if (i.getElevation() > highest) {
-                highest = i.getElevation();
-                highest = &i
+            if (i.getElevation() > highestvalue) {
+                highestvalue = i.getElevation();
+                highest = &i;
             }
         }
         return highest;
@@ -112,11 +113,11 @@ const Airport* AirportLogic::highestElevation() const {     //finds the highest 
 
 const Airport* AirportLogic::lowestElevation() const {    //find the lowest elevation
     const Airport* lowest = nullptr;
-    int lowest = numeric_limits<int>::max();
+    int lowestvalue = numeric_limits<int>::max();
 
     for (const Airport& i : db.getAllAirports()) {
-        if (i.getElevation() < lowest) {
-            lowest = i.getElevation();
+        if (i.getElevation() < lowestvalue) {
+            lowestvalue = i.getElevation();
             lowest = &i;
         }
     }
@@ -133,10 +134,10 @@ int AirportLogic::countMissingIata() const {   //counts the missing iata
     return count;
 }
 
-vector<const Airport*> AirportLogic::airportsInElevationRange(int minElevation, int maxElevation) const {
+vector<const Airport*> AirportLogic::airportsInElevationRange(int minElevation, int maxElevation) const{
     vector<const Airport*> results;
     for (const Airport& i : db.getAllAirports())
-        if (i.getElevation() >= minFt && i.getElevation() <= maxFt)
+        if (i.getElevation() >= minElevation && i.getElevation() <= maxElevation)
             results.push_back(&i);
     return results;
 }

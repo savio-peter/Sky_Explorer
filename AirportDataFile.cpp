@@ -4,13 +4,16 @@
 #include<sstream>
 #include<algorithm>
 
+
 using namespace std;
 
 AirportDataFile::AirportDataFile() {}          //constructor
-       
+AirportDataFile::AirportDataFile(const std::string& filename) {
+	loadFromCsv(filename);
+}
 
 
-vector<string> AirportDataFile::ParseCsvLine(const string& line) {    //manages quotes without splitting into-
+vector<string> AirportDataFile::ParseCsvLine(const string& line)const {    //manages quotes without splitting into-
 	vector<string> result;                                            //seperate fields
 	string field;
 	bool InsideQuotes = false;
@@ -33,19 +36,20 @@ vector<string> AirportDataFile::ParseCsvLine(const string& line) {    //manages 
 
 }
 
-string AirportDataFile::cleanString(string field) {
+string AirportDataFile::cleanString(const string& field) const{
 
-	if (!field.empty() && (field.front() == '"' || field.front() == ' ')) {   //delete the Quotes and spaces at the start and end of a string
-		field.erase(0, 1);
+	string result = field;
+	if (!result.empty() && (result.front() == '"' || result.front() == ' ')) {   //delete the Quotes and spaces at the start and end of a string
+		result.erase(0, 1);
 	}
-	if (!field.empty() && (field.back() == '"' || field.back() == ' ')) {
-		field.pop_back();
+	if (!result.empty() && (result.back() == '"' || result.back() == ' ')) {
+		result.pop_back();
 	}
 
 	return field;
 }
 
-string AirportDataFile::jumpCsv(const string& field) {             // In saving backcsv this funtion deals quotes and comma inside fields.
+string AirportDataFile::jumpCsv(const string& field)const {             // In saving backcsv this funtion deals quotes and comma inside fields.
 	                                                  
 	bool needsQuotes = field.find(',') != string::npos ||
 		                 field.find('"') != string::npos;
@@ -97,7 +101,7 @@ void AirportDataFile::updateMuncipalityIndex(const Airport& i,int index) {
 
 
 
-bool AirportDataFile::loadFromCSV(const string& filename) {   
+bool AirportDataFile::loadFromCsv(const string& filename) {   
 
 	ifstream file(filename);
 	if (!file.is_open()) return false;
@@ -153,7 +157,7 @@ bool AirportDataFile::loadFromCSV(const string& filename) {
 void AirportDataFile::addAirport(const Airport& i){
 
 
-	int index = airports.size();
+	int index = (int)airports.size();
 	airports.push_back(i);
 
 	updateIataIndex(i, index);
@@ -181,7 +185,7 @@ bool AirportDataFile::SaveBackCsv(const string& filename) {
 			<< ","
 			<< jumpCsv(i.getCountry()) << ","
 			<< ","
-			<< jumpCsv(i.getMunicipality()) << ","
+			<< jumpCsv(i.getMuncipality()) << ","
 			<< ","
 			<< jumpCsv(i.getIataCode()) << ","
 			<< ","

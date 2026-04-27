@@ -8,23 +8,23 @@ Airport::Airport()  //defualt constructor
 	country(""),
 	type(""),
 	muncipality(""),
-	elevtion(0),
+	elevation(0),
 	latitude(0.0),
 	longitude(0.0){}
 
 Airport::Airport(const string& name,       
                  const string& IataCode,
                  const string& country,
-	             const stiring& type,
-	             const stiring& muncipality,
-	             const stiring& elevation,
+	             const string& type,
+	             const string& muncipality,
+	             int  elevation,
 	            double latitude,
 	            double logitude)
 	: name(name),
 	iata_code(IataCode),
 	country(country),
 	type(type),
-	municipality(muncipality),
+	muncipality(muncipality),
 	elevation(elevation),
 	latitude(latitude),
 	longitude(longitude)
@@ -52,14 +52,14 @@ const string& Airport::getMuncipality()const {
 	return muncipality;
 }
 
-int string& Airport::getElevation()const {
+int Airport::getElevation()const {
 	return elevation;
 }
 
-double string& Airport::getLatitude()const {
+double Airport::getLatitude()const {
 	return latitude;
 }
 
-double string& Airport::getLongitude()const {
+double Airport::getLongitude()const {
 	return longitude;
 }
