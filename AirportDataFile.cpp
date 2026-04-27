@@ -87,9 +87,9 @@ void AirportDataFile::updateElevations(const Airport& i) {
 
 	elevations.insert(i.getElevation());
 }
-void AirportDataFile::updateMunicipalityIndex(const Airport& i,int index) {
+void AirportDataFile::updateMuncipalityIndex(const Airport& i,int index) {
 	
-	muncipalityIndex.insert({ i.getMunicipality(),index });
+	muncipalityIndex.insert({ i.getMuncipality(),index });
 }
 
 
@@ -195,19 +195,26 @@ bool AirportDataFile::SaveBackCsv(const string& filename) {
 
 }
 
-
+                                                                        //getter for lookups 
 const vector<Airport>& AirportDataFile::getAllAirports()const {
 	
 	return airports;
 }
 
-const Airport* getAirportByIata(const std::string& iata) const {
+const Airport* AirportDataFile::getAirportByIata(const string& iata) const {
 
 	auto iterator = iataIndex.find(iata);             //found auto through w3schools 
 	if (iterator == iataIndex.end()) return nullptr;
 	return &airports[iterator->second];     //returns the index the value
 
 }
+vector<int> AirportDataFile::getAirportByCountry(const string& country)const {
 
+	auto iterator = countryIndex.find(country);
+	if (iterator == countryIndex.end()) return {};
+	return iterator->second;               //returns the indicies of countries
+}
 
-
+const set<std::string>& AirportDataFile::getTypes()const {
+	return types;
+}

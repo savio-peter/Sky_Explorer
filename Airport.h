@@ -10,7 +10,7 @@ private:
 	std::string iata_code;
 	std::string country;
 	std::string type;
-	std::string municipality;
+	std::string muncipality;
 	int elevation;
 	double latitude, longitude;
 

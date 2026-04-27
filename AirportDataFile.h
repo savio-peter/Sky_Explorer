@@ -22,12 +22,12 @@ private:
 
 	std::vector<std::string> ParseCsvLine(const std::string& line) const;
 	std::string cleanString(const std::string& field)const;
-	std::string jumpCsv(const std::string& field)const;
+	std::string jumpCsv(const std::string& field)const;              // helps during saving backtocsv
 
 	void updateIataIndex(const Airport& i, int index);                //index updating for faster lookup
 	void updateCountryIndex(const Airport& i, int index);
 	void updateTypeSet(const Airport& i);	
-	void updateMunicipalityIndex(const Airport& i, int index);
+	void updateMuncipalityIndex(const Airport& i, int index);
 	void updateElevations(const Airport& i);
 
 
@@ -39,13 +39,14 @@ public:
 
 	void addAirport(const Airport& i);
 
+	bool SaveBackCsv(const std::string& filename);
 	
 	const std::vector<Airport>& getAllAirports() const;
 	const Airport* getAirportByIata(const std::string& iata) const;
 	std::vector<int> getAirportByCountry(const std::string& country)const;
 	const std::set<std::string>& getTypes()const;
 
-	bool SaveBackCsv(const std::string& filename);
+	
 
 		
 };
